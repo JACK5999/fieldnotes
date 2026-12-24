@@ -1,0 +1,40 @@
+{
+  "expo": {
+    "name": "FieldNotes",
+    "slug": "fieldnotes",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "automatic",
+    "ios": {
+      "supportsTablet": true,
+      "infoPlist": {
+        "NSCameraUsageDescription": "FieldNotes uses the camera to attach photos to your notes.",
+        "NSMotionUsageDescription": "FieldNotes uses motion sensors for shake to refresh and the spirit level."
+      }
+    },
+    "android": {
+      "adaptiveIcon": {
+        "backgroundColor": "#E6F4FE",
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "backgroundImage": "./assets/android-icon-background.png",
+        "monochromeImage": "./assets/android-icon-monochrome.png"
+      },
+      "package": "pl.tukielce.fieldnotes",
+      "permissions": [
+        "android.permission.CAMERA"
+      ]
+    },
+    "web": {
+      "favicon": "./assets/favicon.png"
+    },
+    "plugins": [
+      [
+        "expo-camera",
+        {
+          "cameraPermission": "FieldNotes uses the camera to attach photos to your notes."
+        }
+      ]
+    ]
+  }
+}
