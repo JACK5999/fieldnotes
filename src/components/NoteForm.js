@@ -54,6 +54,7 @@ export default function NoteForm({ initial = {}, initialPhoto = null, submitLabe
       <TextInput label="Title" mode="outlined" value={title} onChangeText={setTitle} error={titleError} />
       <HelperText type="error" visible={titleError}>Title must have at least 3 characters</HelperText>
       <TextInput label="Note" mode="outlined" value={body} onChangeText={setBody} multiline numberOfLines={6} style={styles.body} />
+      <HelperText type="info">{body.length} characters</HelperText>
       <TextInput label="Tags (comma separated)" mode="outlined" value={tags} onChangeText={setTags} autoCapitalize="none" style={styles.field} />
 
       {photo ? (
