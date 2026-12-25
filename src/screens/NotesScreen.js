@@ -1,16 +1,30 @@
 // Screen 2 (tab): Notes list - GET /posts. Shake the phone to refresh (accelerometer).
-import React, { useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
+import { useIsFocused } from '@react-navigation/native';
 import { FlatList, RefreshControl, StyleSheet, View } from 'react-native';
-import { ActivityIndicator, Avatar, Card, Chip, FAB, Text, useTheme } from 'react-native-paper';
+import { ActivityIndicator, Avatar, Card, Chip, FAB, Searchbar, Snackbar, Text, useTheme } from 'react-native-paper';
 import { useApp } from '../context/AppContext';
+import useShake from '../hooks/useShake';
 
 export default function NotesScreen({ navigation }) {
-  const { notes, loading, error, loadNotes, photos } = useApp();
+  const { notes, loading, error, loadNotes, photos, settings } = useApp();
+  const [query, setQuery] = useState('');
+  const [toast, setToast] = useState('');
   const theme = useTheme();
+  const focused = useIsFocused(); // only react to shakes while this screen is visible
 
   useEffect(() => {
     loadNotes();
   }, [loadNotes]);
+
+  useShake(() => {
+    setToast('Shake detected - refreshing...');
+    loadNotes();
+  }, settings.shakeToRefresh && focused);
+
+  const filtered = notes.filter(
+    (n) => n.title.toLowerCase().includes(query.toLowerCase()) || n.body.toLowerCase().includes(query.toLowerCase())
+  );
 
   const renderItem = ({ item }) => (
     <Card style={styles.card} onPress={() => navigation.navigate('NoteDetails', { id: item.id })}>
@@ -35,11 +49,12 @@ export default function NotesScreen({ navigation }) {
 
   return (
     <View style={[styles.container, { backgroundColor: theme.colors.background }]}>
+      <Searchbar placeholder="Search notes" value={query} onChangeText={setQuery} style={styles.search} />
       {loading && notes.length === 0 ? (
         <ActivityIndicator style={{ marginTop: 40 }} />
       ) : (
         <FlatList
-          data={notes}
+          data={filtered}
           keyExtractor={(item) => String(item.id)}
           renderItem={renderItem}
           contentContainerStyle={{ paddingBottom: 96 }}
@@ -48,12 +63,16 @@ export default function NotesScreen({ navigation }) {
         />
       )}
       <FAB icon="plus" label="New" style={styles.fab} onPress={() => navigation.navigate('CreateNote')} />
+      <Snackbar visible={!!toast || !!error} onDismiss={() => setToast('')} duration={2000}>
+        {toast || error}
+      </Snackbar>
     </View>
   );
 }
 
 const styles = StyleSheet.create({
   container: { flex: 1 },
+  search: { margin: 12 },
   card: { marginHorizontal: 12, marginBottom: 10 },
   tags: { flexDirection: 'row', flexWrap: 'wrap', marginTop: 8 },
   chip: { marginRight: 6, marginTop: 4 },
