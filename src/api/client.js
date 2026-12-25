@@ -28,6 +28,23 @@ export async function getUser(id) {
   return res.data;
 }
 
+// ---------- POST ----------
+export async function login(username, password) {
+  const res = await api.post('/auth/login', { username, password, expiresInMins: 60 });
+  return res.data; // { id, username, firstName, lastName, email, image, accessToken, ... }
+}
+
+export async function createNote({ title, body, tags, userId }) {
+  const res = await api.post('/posts/add', { title, body, tags, userId });
+  return res.data; // the new note with an id assigned by the server
+}
+
+// ---------- PUT ----------
+export async function updateNote(id, { title, body, tags }) {
+  const res = await api.put(`/posts/${id}`, { title, body, tags });
+  return res.data;
+}
+
 export function errorMessage(err) {
   if (err?.response?.data?.message) return err.response.data.message;
   if (err?.message) return err.message;
