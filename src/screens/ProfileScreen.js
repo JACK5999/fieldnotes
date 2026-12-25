@@ -48,6 +48,7 @@ export default function ProfileScreen() {
 
       <Card style={styles.card}>
         <List.Item title="Email" description={p.email} left={(l) => <List.Icon {...l} icon="email-outline" />} />
+        {profile?.age && <List.Item title="Age" description={String(profile.age)} />}
         {profile?.phone && <List.Item title="Phone" description={profile.phone} left={(l) => <List.Icon {...l} icon="phone-outline" />} />}
         {profile?.address && (
           <List.Item title="City" description={`${profile.address.city}, ${profile.address.country}`} left={(l) => <List.Icon {...l} icon="map-marker-outline" />} />
