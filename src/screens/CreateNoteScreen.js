@@ -1,7 +1,20 @@
-// Placeholder - will be replaced by a team member
+// Screen 4 (stack): Create note - POST /posts/add
 import React from 'react';
-import { Text } from 'react-native-paper';
+import NoteForm from '../components/NoteForm';
+import { useApp } from '../context/AppContext';
+import { errorMessage } from '../api/client';
 
-export default function CreateNoteScreen() {
-  return <Text style={{ padding: 24 }}>CreateNote screen (coming soon)</Text>;
+export default function CreateNoteScreen({ navigation }) {
+  const { addNote } = useApp();
+
+  const onSubmit = async (values) => {
+    try {
+      await addNote(values);
+      navigation.goBack();
+    } catch (e) {
+      throw new Error(errorMessage(e));
+    }
+  };
+
+  return <NoteForm submitLabel="Save note" onSubmit={onSubmit} navigation={navigation} />;
 }
