@@ -34,6 +34,7 @@ export default function NotesScreen({ navigation }) {
   return (
     <View style={[styles.container, { backgroundColor: theme.colors.background }]}>
       <Searchbar placeholder="Search notes" value={query} onChangeText={setQuery} style={styles.search} />
+      <Text style={{ marginLeft: 16 }}>{filtered.length} notes</Text>
       {loading && notes.length === 0 ? (
         <ActivityIndicator style={{ marginTop: 40 }} />
       ) : (
